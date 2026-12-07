@@ -1343,6 +1343,14 @@
             "Research & Project"
         ];
 
+        const knownPositionToDept = {
+            "sales & sponsorship expert v": "Sales & Sponsorship",
+            "advertisement graphics and video editor": "Ads Production",
+            "cyber media graphics": "Cyber, TV & Graphics",
+            "driver i": "Transport & Fleet",
+            "english language program producer ii": "FM 92.3 & Program Production"
+        };
+
         const statusOptions = [
             "Galmaa'eera (Under HR Review)",
             "Email & Ragaa Mirkaneessaa Jira (Verification)",
@@ -1462,6 +1470,108 @@
             if (!data.ok) throw new Error(data.error || "Server POST error");
             return data;
         }
+
+        function formatShortDate(rawDate) {
+            if (!rawDate && rawDate !== 0) return "";
+            const str = String(rawDate).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
+            if (/^\d{11,14}$/.test(str)) {
+                const ms = Number(str);
+                const d = new Date(ms);
+                if (!isNaN(d.getTime())) {
+                    return d.toISOString().slice(0, 10);
+                }
+            }
+
+            const cleaned = str.replace(/\s*\([^)]*\)\s*$/, "").trim();
+            const parsed = new Date(cleaned);
+            if (!isNaN(parsed.getTime())) {
+                const yyyy = parsed.getFullYear();
+                const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+                const dd = String(parsed.getDate()).padStart(2, "0");
+                return `${yyyy}-${mm}-${dd}`;
+            }
+
+            return str.slice(0, 10);
+        }
+
+        function resolveCvLink(app) {
+            if (!app) return "";
+            if (app.cvViewUrl) return String(app.cvViewUrl).trim();
+            if (app.cvPreviewUrl) return String(app.cvPreviewUrl).trim();
+            if (app.cvFileId) return `https://drive.google.com/file/d/${String(app.cvFileId).trim()}/view`;
+            if (app.trackingId && sessionPdfUrls[app.trackingId]) return sessionPdfUrls[app.trackingId];
+
+            const rawCv = String(app.cvFileName || app.cv || "").trim();
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(rawCv)) {
+                return `https://drive.google.com/file/d/${rawCv}/view`;
+            }
+            return rawCv;
+        }
+
+        function normalizeApplicantFields(rawApp) {
+            const app = { ...(rawApp || {}) };
+            const colKutaa = String(app.department || "").trim();
+            const colBakka = String(app.position || "").trim();
+            const colBarnoota = String(app.education || "").trim();
+            const colMuux = String(app.experience || "").trim();
+            const colBilbila = String(app.phone || "").trim();
+            const colEmail = String(app.email || "").trim();
+            const colHaala = String(app.status || "").trim();
+            const colCv = String(app.cvFileName || "").trim();
+
+            const isShiftedRow = Boolean(knownPositionToDept[colKutaa.toLowerCase()]) ||
+                /^(ba|bsc|ma|msc|phd|diploma|certificate)\b/i.test(colBakka);
+
+            if (isShiftedRow) {
+                const position = colKutaa || colBakka;
+                const department = knownPositionToDept[position.toLowerCase()] ||
+                    (jobs.find(j => String(j.title || "").trim().toLowerCase() === position.toLowerCase())?.department) ||
+                    position;
+                const education = colBakka;
+                const experience = colBarnoota;
+                const phone = colMuux;
+                const email = colBilbila;
+                const cvName = colCv;
+                const status = colHaala;
+                const driveId = /^[a-zA-Z0-9_-]{20,}$/.test(String(app.cvFileId || "").trim())
+                    ? String(app.cvFileId).trim()
+                    : (/^[a-zA-Z0-9_-]{20,}$/.test(colHaala) ? colHaala : "");
+
+                return {
+                    ...app,
+                    dateShort: formatShortDate(app.dateSubmitted),
+                    department,
+                    position,
+                    education,
+                    experience,
+                    phone,
+                    email,
+                    status: driveId ? "Galmaa'eera (Under HR Review)" : status,
+                    cvFileName: cvName,
+                    cvLink: resolveCvLink({ ...app, cvFileId: driveId || app.cvFileId })
+                };
+            }
+
+            const matchedJob = jobs.find(j => String(j.title || "").trim().toLowerCase() === colBakka.toLowerCase());
+            const department = colKutaa || (matchedJob && matchedJob.department ? String(matchedJob.department).trim() : "");
+
+            return {
+                ...app,
+                dateShort: formatShortDate(app.dateSubmitted),
+                department,
+                position: colBakka,
+                education: colBarnoota,
+                experience: colMuux,
+                phone: colBilbila,
+                email: colEmail,
+                status: colHaala,
+                cvFileName: colCv,
+                cvLink: resolveCvLink(app)
+            };
+        }
+
         function getPdfUrl(appItem) {
             if (appItem.trackingId && sessionPdfUrls[appItem.trackingId]) return sessionPdfUrls[appItem.trackingId];
             if (appItem.cvPreviewUrl) return appItem.cvPreviewUrl;
@@ -1633,10 +1743,7 @@
         document.getElementById("vacancySearchInput").addEventListener("input", renderJobs);
 
         function getApplicantDeptLabel(app) {
-            const directDept = String(app.department || "").trim();
-            if (directDept) return directDept;
-            const matchedJob = jobs.find(j => String(j.title || "").trim().toLowerCase() === String(app.position || "").trim().toLowerCase());
-            return matchedJob && matchedJob.department ? String(matchedJob.department).trim() : "";
+            return normalizeApplicantFields(app).department;
         }
 
         function populateJobDropdowns() {
@@ -1672,7 +1779,8 @@
             });
 
             applicants.forEach((app) => {
-                const pos = String(app.position || "").trim();
+                const norm = normalizeApplicantFields(app);
+                const pos = String(norm.position || "").trim();
                 if (!pos) return;
                 const pKey = pos.toLowerCase();
                 if (!seenPositions.has(pKey)) {
@@ -1796,11 +1904,12 @@
             const qText = (document.getElementById("searchApplicantInput")?.value || "").trim().toLowerCase();
             const deptFilter = (document.getElementById("filterDeptSelect")?.value || "").trim().toLowerCase();
             const jobFilter = (document.getElementById("filterJobSelect")?.value || "").trim().toLowerCase();
-            return applicants.filter((app) => {
-                const appDept = getApplicantDeptLabel(app).toLowerCase();
+            return applicants.filter((rawApp) => {
+                const norm = normalizeApplicantFields(rawApp);
+                const appDept = String(norm.department || "").toLowerCase();
                 const matchesDept = !deptFilter || appDept === deptFilter || matchesDeptGroup(appDept, deptFilter);
-                const matchesJob = !jobFilter || String(app.position || "").trim().toLowerCase() === jobFilter;
-                const combined = [app.trackingId, app.fullName, appDept, app.position, app.education, app.experience, app.phone, app.email, app.cvFileName, app.status].join(" ").toLowerCase();
+                const matchesJob = !jobFilter || String(norm.position || "").trim().toLowerCase() === jobFilter;
+                const combined = [norm.trackingId, norm.fullName, appDept, norm.position, norm.education, norm.experience, norm.phone, norm.email, norm.cvFileName, norm.status].join(" ").toLowerCase();
                 return matchesDept && matchesJob && (!qText || combined.includes(qText));
             });
         }
@@ -1815,16 +1924,17 @@
                 tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Ragaan dorgomtootaa hin argamne.</td></tr>';
                 return;
             }
-            filtered.forEach((app) => {
+            filtered.forEach((rawApp) => {
+                const app = normalizeApplicantFields(rawApp);
                 const hasPreview = Boolean(getPdfUrl(app));
-                const deptLabel = getApplicantDeptLabel(app);
+                const deptLabel = app.department;
                 const cvCell = hasPreview
                     ? `<button type="button" class="btn-apply-sm preview-cv-btn" data-tracking-id="${app.trackingId}">Preview PDF</button><br><small style="color:#555;">${app.cvFileName || "CV.pdf"}</small>`
                     : `<span>${app.cvFileName || "—"}</span>`;
                 const optionsHtml = statusOptions.map(st => `<option value="${st}" ${app.status === st ? "selected" : ""}>${st}</option>`).join("");
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td><strong>${app.trackingId}</strong><br><small style="color:#666;">${app.dateSubmitted || ""}</small></td>
+                    <td><strong>${app.trackingId}</strong><br><small style="color:#666;">${app.dateShort || ""}</small></td>
                     <td><strong>${app.fullName}</strong></td>
                     <td>${app.position}${deptLabel ? `<br><small style="color:#555;">Kutaa: ${deptLabel}</small>` : ""}</td>
                     <td>${app.education}<br><small style="color:#555;">Muuxannoo: ${app.experience}</small></td>
@@ -2133,25 +2243,28 @@
 
         document.getElementById("exportCsvBtn").addEventListener("click", () => {
             if (!isAdminAuthenticated) return;
-            const rowsToExport = getFilteredApplicants();
-            if (rowsToExport.length === 0) { alert("Ragaan buufamu hin jiru!"); return; }
-            const headers = "Tracking ID,Guyyaa,Maqaa Guutuu,Kutaa Hojii,Bakka Hojii,Barnoota,Muuxannoo,Bilbila,Email,Haala,CV\n";
+            const rowsToExport = getFilteredApplicants().map(normalizeApplicantFields);
+            if (rowsToExport.length === 0) {
+                alert("Ragaan buufamu hin jiru!");
+                return;
+            }
+
+            const headers = "Tracking ID,Guyyaa,Maqaa Guutuu,Gosa Barnootaa,Muuxannoo,Kutaa Hojii,Bilbila,Email,CV Link\n";
             let bodyRows = "";
-            rowsToExport.forEach(app => {
+            rowsToExport.forEach(item => {
                 bodyRows += [
-                    `"${String(app.trackingId || "").replace(/"/g, '""')}"`,
-                    `"${String(app.dateSubmitted || "").replace(/"/g, '""')}"`,
-                    `"${String(app.fullName || "").replace(/"/g, '""')}"`,
-                    `"${String(getApplicantDeptLabel(app) || "").replace(/"/g, '""')}"`,
-                    `"${String(app.position || "").replace(/"/g, '""')}"`,
-                    `"${String(app.education || "").replace(/"/g, '""')}"`,
-                    `"${String(app.experience || "").replace(/"/g, '""')}"`,
-                    `"${String(app.phone || "").replace(/"/g, '""')}"`,
-                    `"${String(app.email || "").replace(/"/g, '""')}"`,
-                    `"${String(app.status || "").replace(/"/g, '""')}"`,
-                    `"${String(app.cvFileName || "").replace(/"/g, '""')}"`
+                    `"${String(item.trackingId || "").replace(/"/g, '""')}"`,
+                    `"${String(item.dateShort || "").replace(/"/g, '""')}"`,
+                    `"${String(item.fullName || "").replace(/"/g, '""')}"`,
+                    `"${String(item.education || "").replace(/"/g, '""')}"`,
+                    `"${String(item.experience || "").replace(/"/g, '""')}"`,
+                    `"${String(item.department || "").replace(/"/g, '""')}"`,
+                    `"${String(item.phone || "").replace(/"/g, '""')}"`,
+                    `"${String(item.email || "").replace(/"/g, '""')}"`,
+                    `"${String(item.cvLink || "").replace(/"/g, '""')}"`
                 ].join(",") + "\n";
             });
+
             const blob = new Blob(["\uFEFF" + headers + bodyRows], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
