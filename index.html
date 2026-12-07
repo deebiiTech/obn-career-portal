@@ -38,7 +38,8 @@
         body {
             background-color: var(--obn-white);
             color: var(--obn-black);
-            line-height: 1.65;
+            line-height: 1.72;
+            letter-spacing: 0.005em;
             text-align: justify;
             text-justify: inter-word;
             position: relative;
@@ -232,7 +233,7 @@
         .portal-top-strip {
             background: linear-gradient(120deg, var(--obn-black) 0%, #242424 65%, var(--obn-red-dark) 100%);
             color: var(--obn-white);
-            padding: 1.5rem 0;
+            padding: 1.65rem 0;
             border-bottom: 4px solid var(--obn-red);
         }
 
@@ -248,13 +249,14 @@
             font-size: clamp(1.35rem, 2.8vw, 1.9rem);
             font-weight: 800;
             text-align: left;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
         }
 
         .portal-top-flex p {
-            color: #e8e8e8;
-            font-size: 0.94rem;
-            max-width: 760px;
+            color: #ececec;
+            font-size: 0.96rem;
+            max-width: 780px;
+            line-height: 1.75;
             text-align: justify;
             text-justify: inter-word;
         }
@@ -270,9 +272,10 @@
             border: 1px solid #f2c5c5;
             border-left: 5px solid var(--obn-red);
             border-radius: 8px;
-            padding: 0.95rem 1.2rem;
+            padding: 1rem 1.25rem;
             margin-top: 1.5rem;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.72;
             color: #222;
             text-align: justify;
             text-justify: inter-word;
@@ -421,12 +424,13 @@
             font-weight: 800;
             color: var(--obn-black);
             text-align: left;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
         }
 
         .section-title p {
-            color: #444;
-            font-size: 0.94rem;
+            color: #383838;
+            font-size: 0.96rem;
+            line-height: 1.75;
             text-align: justify;
             text-justify: inter-word;
         }
@@ -723,7 +727,7 @@
         }
 
         .notif-card h5 { font-size: 1rem; margin-bottom: 0.35rem; text-align: left; }
-        .notif-card p { font-size: 0.89rem; color: #444; margin-bottom: 0.45rem; white-space: pre-line; text-align: justify; }
+        .notif-card p { font-size: 0.9rem; line-height: 1.72; color: #383838; margin-bottom: 0.45rem; white-space: pre-line; text-align: justify; }
         .notif-card small { color: #666; font-size: 0.78rem; display: block; text-align: justify; }
 
         .notif-manage-list {
@@ -751,12 +755,13 @@
             border: 1px solid var(--border-color);
             border-top: 5px solid var(--obn-red);
             border-radius: 10px;
-            padding: clamp(1.2rem, 3vw, 2rem);
+            padding: clamp(1.3rem, 3.2vw, 2.2rem);
             margin-bottom: 1.8rem;
         }
 
-        .history-card h4 { font-size: 1.25rem; margin-bottom: 0.75rem; text-align: left; }
-        .history-card p { color: #333; margin-bottom: 0.85rem; text-align: justify; }
+        .history-card h4 { font-size: 1.28rem; font-weight: 800; color: var(--obn-black); margin-bottom: 0.9rem; text-align: left; }
+        .history-card p { color: #2b2b2b; font-size: 0.98rem; line-height: 1.82; margin-bottom: 1rem; text-align: justify; text-justify: inter-word; }
+        .history-card p:last-child { margin-bottom: 0; }
 
         .channels-grid {
             display: grid;
@@ -769,11 +774,11 @@
             border: 1px solid var(--border-color);
             border-left: 5px solid var(--obn-black);
             border-radius: 8px;
-            padding: 1.2rem;
+            padding: 1.25rem;
         }
 
-        .channel-card h5 { font-size: 1.05rem; color: var(--obn-red); margin-bottom: 0.45rem; text-align: left; }
-        .channel-card p { font-size: 0.9rem; color: #444; text-align: justify; }
+        .channel-card h5 { font-size: 1.05rem; font-weight: 800; color: var(--obn-red); margin-bottom: 0.5rem; text-align: left; }
+        .channel-card p { font-size: 0.92rem; line-height: 1.75; color: #383838; text-align: justify; text-justify: inter-word; }
 
         .section-alt {
             background: var(--obn-gray);
@@ -792,8 +797,8 @@
         }
 
         .form-header { text-align: center; margin-bottom: 1.6rem; }
-        .form-header h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: 0.4rem; text-align: center; }
-        .form-header p { color: #444; text-align: justify; }
+        .form-header h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: 0.45rem; text-align: center; }
+        .form-header p { color: #383838; font-size: 0.95rem; line-height: 1.72; text-align: justify; }
 
         .google-auth-bar {
             background: #f8fafc;
@@ -836,8 +841,8 @@
             margin: auto;
         }
 
-        .status-box h3 { text-align: center; margin-bottom: 0.4rem; }
-        .status-box p { color: #444; text-align: justify; }
+        .status-box h3 { text-align: center; margin-bottom: 0.45rem; }
+        .status-box p { color: #383838; font-size: 0.95rem; line-height: 1.72; text-align: justify; }
 
         .status-input-group {
             display: flex;
@@ -856,7 +861,7 @@
 
         .filter-bar {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 0.7rem;
             margin-bottom: 1rem;
         }
@@ -893,7 +898,7 @@
         }
 
         .footer-brand h4, .footer-links h5, .footer-contact h5 { text-align: left; margin-bottom: 0.55rem; }
-        .footer-brand p, .footer-contact p, .footer-links ul li { text-align: justify; }
+        .footer-brand p, .footer-contact p, .footer-links ul li { text-align: justify; line-height: 1.7; }
         .obn-logo-footer { height: 44px; margin-bottom: 0.75rem; background: white; padding: 4px; border-radius: 4px; }
         .footer-links ul { list-style: none; }
         .footer-links ul li { margin-bottom: 0.45rem; }
@@ -939,7 +944,7 @@
                 <div><strong>Location:</strong> <span id="detailJobLoc"></span></div>
                 <div><strong>Deadline:</strong> <span id="detailJobDeadline"></span></div>
             </div>
-            <p id="detailJobDesc" style="font-size:0.94rem; color:#333; margin-bottom:1.25rem; text-align:justify;"></p>
+            <p id="detailJobDesc" style="font-size:0.94rem; line-height:1.75; color:#333; margin-bottom:1.25rem; text-align:justify;"></p>
             <div style="display:flex; justify-content:flex-end; gap:0.6rem; flex-wrap:wrap;">
                 <a href="#register" id="detailApplyBtn" class="btn-primary">Gara Galmee Deemi (Apply)</a>
             </div>
@@ -993,7 +998,7 @@
         <div class="container portal-top-flex">
             <div>
                 <h2>OBN Vacancies — Sagalee Ummataa</h2>
-                <p>Oromia Broadcasting Network (OBN) ogeeyyii gahumsa qaban, qorattoota, fi ogeeyyii miidiyaa, teeknooloojii, fi daldalaa tajaajila ummataaf hojjetan simachuuf qophiidha.</p>
+                <p>Oromia Broadcasting Network (OBN) akka dhaabbata miidiyaa ummataa kan guddina aadaa, afaan, seenaa, fi misooma Oromiyaa irratti hojjetuutti, ogeeyyii gahumsa qaban, gaazexeessitoota, ogeeyyii teeknooloojii, fi ogeeyyii daldalaa tajaajila qulqulluu kennaniif carraa hojii ni bana.</p>
             </div>
             <div class="portal-top-actions">
                 <a href="#jobs" class="btn-primary">Hojiiwwan Ilaali</a>
@@ -1007,7 +1012,7 @@
         <div class="admin-header">
             <div>
                 <h3>Kutaa Bulchiinsaa (OBN HR & Admin Dashboard)</h3>
-                <p style="font-size:0.88rem; color:#444; text-align:justify;">Hojii dabaluu/haquu, ragaalee dorgomtootaa ilaaluu, CV PDF <strong>Preview</strong> gochuu, haala jijjiiruu, <strong>CSV</strong> buusuu, fi <strong>Beeksisoota</strong> maxxansuu dandeessa.</p>
+                <p style="font-size:0.9rem; line-height:1.7; color:#383838; text-align:justify;">Hojii dabaluu/haquu, ragaalee dorgomtootaa <em>position</em> ykn <em>department</em> tokkoon adda baasuu, CV PDF <strong>Preview</strong> gochuu, haala jijjiiruu, <strong>Excel / CSV</strong> buusuu, fi <strong>Beeksisoota</strong> maxxansuu dandeessa.</p>
             </div>
             <button type="button" id="logoutAdminBtn" class="btn-danger">Cufi (Logout)</button>
         </div>
@@ -1037,11 +1042,11 @@
                 <form id="addJobForm">
                     <div class="form-group">
                         <label>Mata-duree Hojii (Job Title):</label>
-                        <input type="text" id="newJobTitle" required placeholder="Fkn: Sales & Sponsorship Expert V">
+                        <input type="text" id="newJobTitle" required placeholder="Fkn: Sales & Sponsorship Expert I / II ykn Driver I">
                     </div>
                     <div class="form-group">
                         <label>Kutaa Hojii (Department):</label>
-                        <input type="text" id="newJobDept" required placeholder="Fkn: Sales & Sponsorship">
+                        <input type="text" id="newJobDept" required placeholder="Fkn: Sales & Sponsorship ykn Transport">
                     </div>
                     <div class="form-group">
                         <label>Bakka Hojii (Location):</label>
@@ -1067,8 +1072,11 @@
 
                 <div class="filter-bar">
                     <input type="text" id="searchApplicantInput" placeholder="Maqaa, ID, email, bilbila, ykn barnootaan barbaadi...">
+                    <select id="filterDeptSelect">
+                        <option value="">Kutaa Hojii Hunda (All Departments)</option>
+                    </select>
                     <select id="filterJobSelect">
-                        <option value="">Hojiiwwan Hunda (All Jobs)</option>
+                        <option value="">Bakka Hojii / Position Hunda (All Positions)</option>
                     </select>
                 </div>
 
@@ -1128,7 +1136,7 @@
     <section id="jobs" class="container section">
         <div class="section-title">
             <h3>OBN Vacancies — Carraa Hojii Banaman</h3>
-            <p>Hojii barbaaddan irratti <strong>Details</strong> tuquun ulaagaa guutuu ilaalaa, yookaan <strong>Apply</strong> tuquun kallattiin galmaa'aa.</p>
+            <p>Oromia Broadcasting Network (OBN) hojiiwwan banaa kutaalee adda addaa keessatti beeksifaman gabatee armaan gadii keessatti qindeessee dhiyeesseera. Hojii barbaaddan irratti <strong>Details</strong> tuquun ulaagaa guutuu ilaalaa, yookaan <strong>Apply</strong> tuquun kallattiin galmaa'aa.</p>
         </div>
 
         <div class="notice-callout">
@@ -1136,16 +1144,7 @@
         </div>
 
         <div class="vacancy-toolbar" style="margin-top:1rem;">
-            <div class="dept-tabs" id="deptFilterTabs">
-                <button type="button" class="dept-tab-btn active" data-dept="ALL">Hunda (All)</button>
-                <button type="button" class="dept-tab-btn" data-dept="Sales & Sponsorship">Sales & Sponsorship</button>
-                <button type="button" class="dept-tab-btn" data-dept="Ads Production">Ads Production</button>
-                <button type="button" class="dept-tab-btn" data-dept="FM 92.3">FM 92.3</button>
-                <button type="button" class="dept-tab-btn" data-dept="Graphics & Art">Graphics & Art</button>
-                <button type="button" class="dept-tab-btn" data-dept="News & Editorial">News & Editorial</button>
-                <button type="button" class="dept-tab-btn" data-dept="Transport">Transport</button>
-                <button type="button" class="dept-tab-btn" data-dept="Research & Project">Research & Project</button>
-            </div>
+            <div class="dept-tabs" id="deptFilterTabs"></div>
             <input type="text" id="vacancySearchInput" class="vacancy-search-input" placeholder="Hojii, iddoo, ykn ulaagaa barbaadi...">
         </div>
 
@@ -1173,7 +1172,7 @@
             <div class="notif-board-header">
                 <div>
                     <h3>🔔 Beeksisoota Haaraa (Notifications & Updates)</h3>
-                    <p style="font-size:0.88rem; color:#444; text-align:justify;">Beeksisoota guyyaa guyyaan, torbeen, dhimma qormaataa, fi qajeelfama galmee hordofaa.</p>
+                    <p style="font-size:0.9rem; line-height:1.7; color:#383838; text-align:justify;">Beeksisoota guyyaa guyyaan, torbeen, dhimma qormaataa, fi qajeelfama galmee hordofaa.</p>
                 </div>
                 <div class="notif-filter-tabs" id="notifFilterTabs">
                     <button type="button" class="notif-tab-btn active" data-cat="ALL">Hunda</button>
@@ -1198,7 +1197,7 @@
         <div class="history-card">
             <h4>Seenaa Hundeeffama Oromia Broadcasting Network (OBN)</h4>
             <p>Oromia Broadcasting Network (OBN) jalqaba irratti akka <em>Oromia Mass-Media Organization (OMMO)</em> labsii lakk. 113/1998 (2006) jalatti hundeeffamee, itti aansuunis akka <em>Oromia Radio and Television Organization (ORTVO)</em> caaseffamee, bara 2010 E.C. (2018) irraa eegalee ammoo <strong>Oromia Broadcasting Network (OBN)</strong> jedhamee sadarkaa dhaabbata miidiyaa <em>multi-channel</em> fi <em>multi-language</em>tti guddateera.</p>
-            <p>Giddugala muummee isaa <strong>Adaamaa</strong> godhatee, Oromiyaa keessatti tamsaasa raadiyoo (FM/AM) fi televizinii akkasumas <em>satellite</em> fi dijitaalaa irratti afaanota naannoo fi idil addunyaa hedduun tamsaasuun tajaajila ummataa kennaa jira.</p>
+            <p>Giddugala muummee isaa <strong>Adaamaa</strong> godhatee, Oromiyaa keessatti tamsaasa raadiyoo (FM/AM) fi televizinii akkasumas <em>satellite</em> fi dijitaalaa irratti afaanota naannoo fi idil addunyaa hedduun tamsaasuun, aadaa, duudhaa, seenaa, fi misooma uummataa guddisuu irratti tajaajila dhaabbataa kennaa jira.</p>
         </div>
 
         <div class="channels-grid">
@@ -1230,7 +1229,7 @@
         <div class="container form-container">
             <div class="form-header">
                 <h3>Foomii Galmee Dorgomtootaa</h3>
-                <p>Bakka hojii barbaaddan filachuun, email sirrii ykn Google Account fayyadamuun, fi CV PDF ol-kaa'uun galmaa'aa.</p>
+                <p>Bakka hojii barbaaddan filachuun, email sirrii ykn Google Account fayyadamuun, fi CV PDF ol-kaa'uun galmaa'aa. Ragaa keessan guutuu fi sirrii ta'ee akka qophaa'u of eeggannoon mirkaneeffadhaa.</p>
             </div>
 
             <div class="google-auth-bar">
@@ -1304,7 +1303,7 @@
             <div class="footer-brand">
                 <img src="obn-logo.jpeg" alt="OBN Logo" class="obn-logo-footer" onerror="this.style.display='none';">
                 <h4>Oromia Broadcasting Network (OBN)</h4>
-                <p>OBN - SAGALEE UMMATAA.</p>
+                <p>OBN - SAGALEE UMMATAA. Tajaajila odeeffannoo, barnoota, aadaa, fi bashannanaa qulqulluu uummataaf dhiyeessa.</p>
             </div>
             <div class="footer-links">
                 <h5>Geessituu Saffisaa</h5>
@@ -1333,6 +1332,16 @@
         const APPLICANTS_CACHE_KEY = "obn_applicants_cache_v1";
         const NOTIFS_CACHE_KEY = "obn_notifications_cache_v1";
         const GOOGLE_USER_KEY = "obn_google_user_v1";
+
+        const baseDepartmentTabs = [
+            "Sales & Sponsorship",
+            "Ads Production",
+            "FM 92.3",
+            "Graphics & Art",
+            "News & Editorial",
+            "Transport",
+            "Research & Project"
+        ];
 
         const statusOptions = [
             "Galmaa'eera (Under HR Review)",
@@ -1469,15 +1478,55 @@
             if (nEl) nEl.textContent = notifications.length;
         }
 
+        function getDynamicDepartments() {
+            const seen = new Set(baseDepartmentTabs.map(d => d.toLowerCase()));
+            const list = [...baseDepartmentTabs];
+            jobs.forEach((job) => {
+                const raw = String(job.department || "").trim();
+                if (!raw) return;
+                const key = raw.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    list.push(raw);
+                }
+            });
+            return list;
+        }
+
+        function renderDepartmentTabs() {
+            const tabsContainer = document.getElementById("deptFilterTabs");
+            if (!tabsContainer) return;
+            const deptList = getDynamicDepartments();
+            if (activeDeptFilter !== "ALL" && !deptList.some(d => d.toLowerCase() === activeDeptFilter.toLowerCase())) {
+                activeDeptFilter = "ALL";
+            }
+
+            let html = `<button type="button" class="dept-tab-btn ${activeDeptFilter === "ALL" ? "active" : ""}" data-dept="ALL">Hunda (All)</button>`;
+            deptList.forEach((dept) => {
+                const isAct = activeDeptFilter.toLowerCase() === dept.toLowerCase();
+                html += `<button type="button" class="dept-tab-btn ${isAct ? "active" : ""}" data-dept="${dept.replace(/"/g, "&quot;")}">${dept}</button>`;
+            });
+            tabsContainer.innerHTML = html;
+
+            tabsContainer.querySelectorAll(".dept-tab-btn").forEach((btn) => {
+                btn.addEventListener("click", function() {
+                    tabsContainer.querySelectorAll(".dept-tab-btn").forEach(b => b.classList.remove("active"));
+                    this.classList.add("active");
+                    activeDeptFilter = this.getAttribute("data-dept") || "ALL";
+                    renderJobs();
+                });
+            });
+        }
+
         function matchesDeptGroup(deptVal, tabKey) {
             if (tabKey === "ALL") return true;
             const d = String(deptVal || "").toLowerCase();
             const k = tabKey.toLowerCase();
-            if (d.includes(k)) return true;
+            if (d === k || d.includes(k)) return true;
             if (k === "graphics & art" && (d.includes("graphics") || d.includes("art") || d.includes("cyber") || d.includes("tv"))) return true;
-            if (k === "fm 92.3" && d.includes("program")) return true;
+            if (k === "fm 92.3" && (d.includes("program") || d.includes("fm 92.3"))) return true;
             if (k === "news & editorial" && (d.includes("news") || d.includes("editorial"))) return true;
-            if (k === "transport" && d.includes("fleet")) return true;
+            if (k === "transport" && (d.includes("fleet") || d.includes("transport"))) return true;
             if (k === "research & project" && (d.includes("research") || d.includes("project"))) return true;
             return false;
         }
@@ -1502,6 +1551,7 @@
         });
 
         function renderJobs() {
+            renderDepartmentTabs();
             const tbody = document.getElementById("vacancyTableBody");
             const q = (document.getElementById("vacancySearchInput")?.value || "").trim().toLowerCase();
             tbody.innerHTML = "";
@@ -1580,39 +1630,86 @@
             });
         }
 
-        document.querySelectorAll(".dept-tab-btn").forEach((btn) => {
-            btn.addEventListener("click", function() {
-                document.querySelectorAll(".dept-tab-btn").forEach(b => b.classList.remove("active"));
-                this.classList.add("active");
-                activeDeptFilter = this.getAttribute("data-dept") || "ALL";
-                renderJobs();
-            });
-        });
-
         document.getElementById("vacancySearchInput").addEventListener("input", renderJobs);
+
+        function getApplicantDeptLabel(app) {
+            const directDept = String(app.department || "").trim();
+            if (directDept) return directDept;
+            const matchedJob = jobs.find(j => String(j.title || "").trim().toLowerCase() === String(app.position || "").trim().toLowerCase());
+            return matchedJob && matchedJob.department ? String(matchedJob.department).trim() : "";
+        }
 
         function populateJobDropdowns() {
             const select = document.getElementById("position");
             const currentVal = select.value;
             select.innerHTML = '<option value="">-- Gosa Hojii Filadhu --</option>';
 
+            const filterDeptSelect = document.getElementById("filterDeptSelect");
+            const currentDeptFilter = filterDeptSelect.value;
+            filterDeptSelect.innerHTML = '<option value="">Kutaa Hojii Hunda (All Departments)</option>';
+
             const filterSelect = document.getElementById("filterJobSelect");
             const currentFilter = filterSelect.value;
-            filterSelect.innerHTML = '<option value="">Hojiiwwan Hunda (All Jobs)</option>';
+            filterSelect.innerHTML = '<option value="">Bakka Hojii / Position Hunda (All Positions)</option>';
 
+            const seenPositions = new Set();
             jobs.forEach((job) => {
+                const title = String(job.title || "").trim();
+                if (!title) return;
                 const option = document.createElement("option");
-                option.value = job.title;
-                option.textContent = `${job.title} (${job.location || ""})`;
+                option.value = title;
+                option.textContent = `${title} (${job.location || ""})`;
                 select.appendChild(option);
 
-                const fOption = document.createElement("option");
-                fOption.value = job.title;
-                fOption.textContent = job.title;
-                filterSelect.appendChild(fOption);
+                const pKey = title.toLowerCase();
+                if (!seenPositions.has(pKey)) {
+                    seenPositions.add(pKey);
+                    const fOption = document.createElement("option");
+                    fOption.value = title;
+                    fOption.textContent = title;
+                    filterSelect.appendChild(fOption);
+                }
+            });
+
+            applicants.forEach((app) => {
+                const pos = String(app.position || "").trim();
+                if (!pos) return;
+                const pKey = pos.toLowerCase();
+                if (!seenPositions.has(pKey)) {
+                    seenPositions.add(pKey);
+                    const fOption = document.createElement("option");
+                    fOption.value = pos;
+                    fOption.textContent = pos;
+                    filterSelect.appendChild(fOption);
+                }
+            });
+
+            const seenDepts = new Set();
+            getDynamicDepartments().forEach((dept) => {
+                const dKey = dept.toLowerCase();
+                if (!seenDepts.has(dKey)) {
+                    seenDepts.add(dKey);
+                    const dOpt = document.createElement("option");
+                    dOpt.value = dept;
+                    dOpt.textContent = dept;
+                    filterDeptSelect.appendChild(dOpt);
+                }
+            });
+            applicants.forEach((app) => {
+                const d = getApplicantDeptLabel(app);
+                if (!d) return;
+                const dKey = d.toLowerCase();
+                if (!seenDepts.has(dKey)) {
+                    seenDepts.add(dKey);
+                    const dOpt = document.createElement("option");
+                    dOpt.value = d;
+                    dOpt.textContent = d;
+                    filterDeptSelect.appendChild(dOpt);
+                }
             });
 
             if (currentVal) select.value = currentVal;
+            if (currentDeptFilter) filterDeptSelect.value = currentDeptFilter;
             if (currentFilter) filterSelect.value = currentFilter;
         }
 
@@ -1697,11 +1794,14 @@
 
         function getFilteredApplicants() {
             const qText = (document.getElementById("searchApplicantInput")?.value || "").trim().toLowerCase();
-            const jobFilter = document.getElementById("filterJobSelect")?.value || "";
+            const deptFilter = (document.getElementById("filterDeptSelect")?.value || "").trim().toLowerCase();
+            const jobFilter = (document.getElementById("filterJobSelect")?.value || "").trim().toLowerCase();
             return applicants.filter((app) => {
-                const matchesJob = !jobFilter || app.position === jobFilter;
-                const combined = [app.trackingId, app.fullName, app.position, app.education, app.experience, app.phone, app.email, app.cvFileName, app.status].join(" ").toLowerCase();
-                return matchesJob && (!qText || combined.includes(qText));
+                const appDept = getApplicantDeptLabel(app).toLowerCase();
+                const matchesDept = !deptFilter || appDept === deptFilter || matchesDeptGroup(appDept, deptFilter);
+                const matchesJob = !jobFilter || String(app.position || "").trim().toLowerCase() === jobFilter;
+                const combined = [app.trackingId, app.fullName, appDept, app.position, app.education, app.experience, app.phone, app.email, app.cvFileName, app.status].join(" ").toLowerCase();
+                return matchesDept && matchesJob && (!qText || combined.includes(qText));
             });
         }
 
@@ -1717,6 +1817,7 @@
             }
             filtered.forEach((app) => {
                 const hasPreview = Boolean(getPdfUrl(app));
+                const deptLabel = getApplicantDeptLabel(app);
                 const cvCell = hasPreview
                     ? `<button type="button" class="btn-apply-sm preview-cv-btn" data-tracking-id="${app.trackingId}">Preview PDF</button><br><small style="color:#555;">${app.cvFileName || "CV.pdf"}</small>`
                     : `<span>${app.cvFileName || "—"}</span>`;
@@ -1725,7 +1826,7 @@
                 tr.innerHTML = `
                     <td><strong>${app.trackingId}</strong><br><small style="color:#666;">${app.dateSubmitted || ""}</small></td>
                     <td><strong>${app.fullName}</strong></td>
-                    <td>${app.position}</td>
+                    <td>${app.position}${deptLabel ? `<br><small style="color:#555;">Kutaa: ${deptLabel}</small>` : ""}</td>
                     <td>${app.education}<br><small style="color:#555;">Muuxannoo: ${app.experience}</small></td>
                     <td>${app.email || "—"}<br><small>${app.phone || ""}</small></td>
                     <td>${cvCell}</td>
@@ -1855,6 +1956,7 @@
             if (isAdminAuthenticated) {
                 adminSection.style.display = adminSection.style.display === "block" ? "none" : "block";
                 renderJobs();
+                populateJobDropdowns();
                 renderApplicantsTable();
                 renderNotifications();
                 updateStats();
@@ -1885,6 +1987,7 @@
                 document.getElementById("adminPassInput").value = "";
                 adminSection.style.display = "block";
                 renderJobs();
+                populateJobDropdowns();
                 renderApplicantsTable();
                 renderNotifications();
                 updateStats();
@@ -1955,6 +2058,8 @@
 
             const trackingId = "OBN-2026-" + Math.floor(1000 + Math.random() * 9000);
             const fullName = document.getElementById("fullName").value.trim();
+            const matchedJob = jobs.find(j => String(j.title || "").trim().toLowerCase() === String(selectedPos || "").trim().toLowerCase());
+            const resolvedDept = matchedJob && matchedJob.department ? String(matchedJob.department).trim() : "";
 
             try {
                 sessionPdfUrls[trackingId] = URL.createObjectURL(cvFile);
@@ -1964,6 +2069,7 @@
                     fullName: fullName,
                     phone: document.getElementById("phone").value.trim(),
                     email: emailVal,
+                    department: resolvedDept,
                     position: selectedPos,
                     education: document.getElementById("education").value.trim(),
                     experience: document.getElementById("experience").value + " Waggaa",
@@ -2014,33 +2120,47 @@
         });
 
         document.getElementById("searchApplicantInput").addEventListener("input", renderApplicantsTable);
+        document.getElementById("filterDeptSelect").addEventListener("change", renderApplicantsTable);
         document.getElementById("filterJobSelect").addEventListener("change", renderApplicantsTable);
+
+        function buildExportFileName() {
+            const selectedPos = (document.getElementById("filterJobSelect")?.value || "").trim();
+            const selectedDept = (document.getElementById("filterDeptSelect")?.value || "").trim();
+            const label = selectedPos || selectedDept || "Hunda";
+            const safeSlug = label.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "Dorgomtoota";
+            return `OBN_${safeSlug}_2026.csv`;
+        }
 
         document.getElementById("exportCsvBtn").addEventListener("click", () => {
             if (!isAdminAuthenticated) return;
             const rowsToExport = getFilteredApplicants();
             if (rowsToExport.length === 0) { alert("Ragaan buufamu hin jiru!"); return; }
-            let csv = "data:text/csv;charset=utf-8,Tracking ID,Guyyaa,Maqaa Guutuu,Bakka Hojii,Barnoota,Muuxannoo,Bilbila,Email,Haala,CV\n";
+            const headers = "Tracking ID,Guyyaa,Maqaa Guutuu,Kutaa Hojii,Bakka Hojii,Barnoota,Muuxannoo,Bilbila,Email,Haala,CV\n";
+            let bodyRows = "";
             rowsToExport.forEach(app => {
-                csv += [
-                    app.trackingId,
-                    `"${(app.dateSubmitted || "").replace(/"/g, '""')}"`,
-                    `"${(app.fullName || "").replace(/"/g, '""')}"`,
-                    `"${(app.position || "").replace(/"/g, '""')}"`,
-                    `"${(app.education || "").replace(/"/g, '""')}"`,
-                    `"${(app.experience || "").replace(/"/g, '""')}"`,
-                    app.phone || "",
-                    app.email || "",
-                    `"${(app.status || "").replace(/"/g, '""')}"`,
-                    `"${(app.cvFileName || "").replace(/"/g, '""')}"`
+                bodyRows += [
+                    `"${String(app.trackingId || "").replace(/"/g, '""')}"`,
+                    `"${String(app.dateSubmitted || "").replace(/"/g, '""')}"`,
+                    `"${String(app.fullName || "").replace(/"/g, '""')}"`,
+                    `"${String(getApplicantDeptLabel(app) || "").replace(/"/g, '""')}"`,
+                    `"${String(app.position || "").replace(/"/g, '""')}"`,
+                    `"${String(app.education || "").replace(/"/g, '""')}"`,
+                    `"${String(app.experience || "").replace(/"/g, '""')}"`,
+                    `"${String(app.phone || "").replace(/"/g, '""')}"`,
+                    `"${String(app.email || "").replace(/"/g, '""')}"`,
+                    `"${String(app.status || "").replace(/"/g, '""')}"`,
+                    `"${String(app.cvFileName || "").replace(/"/g, '""')}"`
                 ].join(",") + "\n";
             });
+            const blob = new Blob(["\uFEFF" + headers + bodyRows], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
-            link.href = encodeURI(csv);
-            link.download = "OBN_Dorgomtoota_2026.csv";
+            link.href = url;
+            link.download = buildExportFileName();
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
 
         document.getElementById("checkStatusBtn").addEventListener("click", async () => {
