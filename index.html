@@ -563,6 +563,16 @@
             text-align: center;
         }
 
+        .modal-field {
+            width: 100%;
+            padding: 0.68rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            text-align: left;
+        }
+
         .detail-modal-box {
             background: var(--obn-white);
             padding: 1.5rem;
@@ -917,9 +927,10 @@
     <div id="adminModal" class="modal-overlay">
         <div class="modal-box">
             <h3 style="margin-bottom:0.5rem;">Seensa Admin OBN</h3>
-            <p style="font-size:0.9rem; color:#555; margin-bottom:1rem; text-align:justify;">Jecha iccitii galchi (Iccitii eegameera)</p>
+            <p style="font-size:0.9rem; color:#555; margin-bottom:1rem; text-align:justify;">Email fi jecha iccitii account admin Firebase keessatti galmaa'e galchaa.</p>
+            <input type="email" id="adminEmailInput" class="modal-field" placeholder="Admin email (fkn: hr@obn.et)" autocomplete="username">
             <div class="password-wrapper">
-                <input type="password" id="adminPassInput" placeholder="Jecha iccitii galchi...">
+                <input type="password" id="adminPassInput" placeholder="Jecha iccitii galchi..." autocomplete="current-password">
                 <button type="button" id="togglePassVisibility" class="toggle-password" title="Iccitii agarsiisi/dhoksi">👁️</button>
             </div>
             <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
@@ -1678,7 +1689,8 @@
                 return;
             }
 
-            const isAdminVisible = isAdminAuthenticated && (document.getElementById("adminSection").style.display === "block");
+            const isAdminVisible = Boolean(window.isAdminAuthenticated || isAdminAuthenticated) &&
+                (document.getElementById("adminSection").style.display === "block");
 
             filtered.forEach((job, index) => {
                 const tr = document.createElement("tr");
@@ -1867,7 +1879,7 @@
 
                 document.querySelectorAll(".delete-notif-btn").forEach(btn => {
                     btn.addEventListener("click", async function() {
-                        if (!isAdminAuthenticated) return;
+                        if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
                         const nId = this.getAttribute("data-notif-id");
                         notifications = notifications.filter(n => n.notifId !== nId);
                         writeCache(NOTIFS_CACHE_KEY, notifications);
@@ -1957,7 +1969,7 @@
             });
             document.querySelectorAll(".admin-status-select").forEach((sel) => {
                 sel.addEventListener("change", async function() {
-                    if (!isAdminAuthenticated) return;
+                    if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
                     const tId = this.getAttribute("data-tracking-id");
                     const newStatus = this.value;
                     applicants = applicants.map(a => a.trackingId === tId ? { ...a, status: newStatus } : a);
@@ -1967,7 +1979,7 @@
             });
             document.querySelectorAll(".admin-delete-app-btn").forEach((btn) => {
                 btn.addEventListener("click", async function() {
-                    if (!isAdminAuthenticated) return;
+                    if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
                     const tId = this.getAttribute("data-tracking-id");
                     const target = applicants.find(a => a.trackingId === tId);
                     if (confirm(`Dhugumaan galmee "${target ? target.fullName : tId}" haquu barbaaddaa?`)) {
@@ -2038,7 +2050,7 @@
 
         document.getElementById("addNotificationForm").addEventListener("submit", async function(e) {
             e.preventDefault();
-            if (!isAdminAuthenticated) return;
+            if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
             const btn = document.getElementById("publishNotifBtn");
             btn.disabled = true;
             const notifItem = {
@@ -2063,7 +2075,8 @@
 
         document.getElementById("toggleAdminBtn").addEventListener("click", () => {
             if (window.innerWidth <= 960) setMobileMenuOpen(false);
-            if (isAdminAuthenticated) {
+            const authed = Boolean(window.isAdminAuthenticated || isAdminAuthenticated);
+            if (authed) {
                 adminSection.style.display = adminSection.style.display === "block" ? "none" : "block";
                 renderJobs();
                 populateJobDropdowns();
@@ -2073,7 +2086,7 @@
             } else {
                 adminModal.style.display = "flex";
                 document.getElementById("adminPassInput").value = "";
-                document.getElementById("adminPassInput").focus();
+                document.getElementById("adminEmailInput").focus();
             }
         });
 
@@ -2089,10 +2102,14 @@
             document.getElementById("togglePassVisibility").textContent = isPwd ? "🙈" : "👁️";
         });
 
-        document.getElementById("confirmAdminBtn").addEventListener("click", async () => {
-            const pass = document.getElementById("adminPassInput").value.trim();
-            if (btoa(pass) === "T0JOMjAyNg==") {
-                isAdminAuthenticated = true;
+        document.getElementById("adminPassInput").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") document.getElementById("confirmAdminBtn").click();
+        });
+
+        window.setFirebaseAdminSession = async function(active) {
+            isAdminAuthenticated = Boolean(active);
+            window.isAdminAuthenticated = Boolean(active);
+            if (active) {
                 adminModal.style.display = "none";
                 document.getElementById("adminPassInput").value = "";
                 adminSection.style.display = "block";
@@ -2104,23 +2121,14 @@
                 await refreshFromServer();
                 adminSection.scrollIntoView({ behavior: "smooth" });
             } else {
-                alert("Jecha iccitii dogoggoraa galchite!");
+                adminSection.style.display = "none";
+                renderJobs();
             }
-        });
-
-        document.getElementById("adminPassInput").addEventListener("keypress", (e) => {
-            if (e.key === "Enter") document.getElementById("confirmAdminBtn").click();
-        });
-
-        document.getElementById("logoutAdminBtn").addEventListener("click", () => {
-            isAdminAuthenticated = false;
-            adminSection.style.display = "none";
-            renderJobs();
-        });
+        };
 
         document.getElementById("addJobForm").addEventListener("submit", async function(e) {
             e.preventDefault();
-            if (!isAdminAuthenticated) return;
+            if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
             const btn = document.getElementById("publishJobBtn");
             btn.disabled = true;
             const jobData = {
@@ -2242,7 +2250,7 @@
         }
 
         document.getElementById("exportCsvBtn").addEventListener("click", () => {
-            if (!isAdminAuthenticated) return;
+            if (!window.isAdminAuthenticated && !isAdminAuthenticated) return;
             const rowsToExport = getFilteredApplicants().map(normalizeApplicantFields);
             if (rowsToExport.length === 0) {
                 alert("Ragaan buufamu hin jiru!");
@@ -2313,6 +2321,83 @@
         updateStats();
         refreshFromServer();
         startRealTimeSync();
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase config keessan kan Project Settings > General > Your apps irraa argattan asitti galchaa:
+       const firebaseConfig = {
+            apiKey: "AIzaSyB4v8AA1vZtB0pKgy9iG1Xb0438AMR4Hks",
+            authDomain: "obn-job-vacancy.firebaseapp.com",
+            projectId: "obn-job-vacancy",
+            storageBucket: "obn-job-vacancy.firebasestorage.app",
+            messagingSenderId: "435168543689",
+            appId: "1:435168543689:web:14c84264634459ba22de18",
+            measurementId: "G-FC5BLBSVBL"
+        };
+        const hasConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("FIREBASE_");
+        if (hasConfig) {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            async function checkAdminRole(user) {
+                if (!user) return false;
+                const snap = await getDoc(doc(db, "admins", user.uid));
+                return snap.exists() && snap.data().role === "admin";
+            }
+
+            document.getElementById("confirmAdminBtn").addEventListener("click", async () => {
+                const email = document.getElementById("adminEmailInput").value.trim();
+                const pass = document.getElementById("adminPassInput").value;
+                if (!email || !pass) {
+                    alert("Maaloo email fi jecha iccitii admin galchaa.");
+                    return;
+                }
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, email, pass);
+                    const allowed = await checkAdminRole(cred.user);
+                    if (!allowed) {
+                        await signOut(auth);
+                        alert("Account kun mirga Admin hin qabu.");
+                        return;
+                    }
+                    await window.setFirebaseAdminSession(true);
+                } catch (err) {
+                    alert("Seensa hin milkoofne: " + err.message);
+                }
+            });
+
+            document.getElementById("logoutAdminBtn").addEventListener("click", async () => {
+                try { await signOut(auth); } catch (_) {}
+                await window.setFirebaseAdminSession(false);
+            });
+
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    await window.setFirebaseAdminSession(false);
+                }
+            });
+        } else {
+            document.getElementById("confirmAdminBtn").addEventListener("click", () => {
+                alert("Maaloo dura firebaseConfig keessatti odeeffannoo Firebase project keessanii galchaa.");
+            });
+            document.getElementById("logoutAdminBtn").addEventListener("click", async () => {
+                await window.setFirebaseAdminSession(false);
+            });
+        }
     </script>
 </body>
 </html>
