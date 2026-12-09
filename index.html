@@ -2346,7 +2346,7 @@
             messagingSenderId: "435168543689",
             appId: "1:435168543689:web:14c84264634459ba22de18",
             measurementId: "G-FC5BLBSVBL"
-        };
+       };
         const hasConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("FIREBASE_");
         if (hasConfig) {
             const app = initializeApp(firebaseConfig);
@@ -2355,8 +2355,12 @@
 
             async function checkAdminRole(user) {
                 if (!user) return false;
-                const snap = await getDoc(doc(db, "admins", user.uid));
-                return snap.exists() && snap.data().role === "admin";
+                try {
+                    const snap = await getDoc(doc(db, "admins", user.uid));
+                    return snap.exists() && snap.data().role === "admin";
+                } catch (err) {
+                    throw new Error("Admin role dubbisuu hin dandeenye: " + err.message);
+                }
             }
 
             document.getElementById("confirmAdminBtn").addEventListener("click", async () => {
