@@ -1337,12 +1337,17 @@
         </div>
     </footer>
 
-    <script>
+        <script>
         const SERVER_URL = "https://script.google.com/macros/s/AKfycbzRwXNM8Ly-Nqj1uxaTSaKZkF2xVZ8n47XfvFxxKzJsML82a5bONQzMv5Mgkx520OwfOA/exec";
         const JOBS_CACHE_KEY = "obn_jobs_cache_v1";
         const APPLICANTS_CACHE_KEY = "obn_applicants_cache_v1";
         const NOTIFS_CACHE_KEY = "obn_notifications_cache_v1";
         const GOOGLE_USER_KEY = "obn_google_user_v1";
+        
+        // === STORAGE SWITCH (OPTION 2N) ===
+        // false = Google Drive (Apps Script) fayyadama
+        // true  = Firebase Storage fayyadama (Dorgomtoota 5,000 - 10,000+ f)
+        const USE_FIREBASE_STORAGE = false;
 
         const baseDepartmentTabs = [
             "Sales & Sponsorship",
@@ -1353,7 +1358,6 @@
             "Transport",
             "Research & Project"
         ];
-
         const knownPositionToDept = {
             "sales & sponsorship expert v": "Sales & Sponsorship",
             "advertisement graphics and video editor": "Ads Production",
@@ -2178,10 +2182,20 @@
             const fullName = document.getElementById("fullName").value.trim();
             const matchedJob = jobs.find(j => String(j.title || "").trim().toLowerCase() === String(selectedPos || "").trim().toLowerCase());
             const resolvedDept = matchedJob && matchedJob.department ? String(matchedJob.department).trim() : "";
-
             try {
                 sessionPdfUrls[trackingId] = URL.createObjectURL(cvFile);
-                const cvBase64 = await fileToBase64(cvFile);
+                let cvBase64 = "";
+                let firebaseCvUrl = "";
+
+                if (USE_FIREBASE_STORAGE) {
+                    if (typeof window.uploadCvToFirebaseStorage !== "function") {
+                        throw new Error("Firebase Storage hin qophoofne.");
+                    }
+                    firebaseCvUrl = await window.uploadCvToFirebaseStorage(cvFile, trackingId);
+                } else {
+                    cvBase64 = await fileToBase64(cvFile);
+                }
+
                 const applicantData = {
                     trackingId: trackingId,
                     fullName: fullName,
@@ -2192,6 +2206,9 @@
                     education: document.getElementById("education").value.trim(),
                     experience: document.getElementById("experience").value + " Waggaa",
                     cvFileName: cvFile.name,
+                    cvViewUrl: firebaseCvUrl,
+                    cvPreviewUrl: firebaseCvUrl,
+                    cvDownloadUrl: firebaseCvUrl,
                     status: statusOptions[0],
                     dateSubmitted: new Date().toLocaleDateString(),
                     createdAtMillis: Date.now()
@@ -2206,7 +2223,8 @@
                     applicant: applicantData,
                     cvFileName: cvFile.name,
                     cvMimeType: cvFile.type || "application/pdf",
-                    cvBase64: cvBase64
+                    cvBase64: cvBase64,
+                    firebaseCvUrl: firebaseCvUrl
                 });
 
                 const serverTrackingId = (res && res.applicant && res.applicant.trackingId)
@@ -2231,11 +2249,13 @@
                 alert(`Baga Gammaddan ${fullName}!\n\nLakkoofsa Hordoffii (Tracking ID): ${serverTrackingId}`);
             } catch (err) {
                 alert("Dogoggorri uumameera: " + err.message);
-            } finally {
+                        } finally {
                 btn.disabled = false;
                 btn.textContent = "Galmee Xumuri (Submit Application)";
             }
-        });
+        }); // <--- MALLATTOO KANA QOFA ASITTI DABALI!
+
+        document.getElementById("searchApplicantInput").addEventListener("input", renderApplicantsTable);
 
         document.getElementById("searchApplicantInput").addEventListener("input", renderApplicantsTable);
         document.getElementById("filterDeptSelect").addEventListener("change", renderApplicantsTable);
@@ -2323,45 +2343,58 @@
         startRealTimeSync();
     </script>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import {
+          <script type="module">
+        const FB_BASE = "https://www." + "gstatic.com" + "/firebasejs/11.6.1/";
+        const { initializeApp } = await import(FB_BASE + "firebase-app.js");
+        const {
             getAuth,
             signInWithEmailAndPassword,
             signOut,
             onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
+        } = await import(FB_BASE + "firebase-auth.js");
+        const {
             getFirestore,
             doc,
             getDoc
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        } = await import(FB_BASE + "firebase-firestore.js");
+        const {
+            getStorage,
+            ref,
+            uploadBytes,
+            getDownloadURL
+        } = await import(FB_BASE + "firebase-storage.js");
 
-        // Firebase config keessan kan Project Settings > General > Your apps irraa argattan asitti galchaa:
-       const firebaseConfig = {
+        const firebaseConfig = {
             apiKey: "AIzaSyB4v8AA1vZtB0pKgy9iG1Xb0438AMR4Hks",
-            authDomain: "obn-job-vacancy.firebaseapp.com",
+            authDomain: "https://firebaseapp.com",
             projectId: "obn-job-vacancy",
             storageBucket: "obn-job-vacancy.firebasestorage.app",
             messagingSenderId: "435168543689",
             appId: "1:435168543689:web:14c84264634459ba22de18",
             measurementId: "G-FC5BLBSVBL"
-       };
+        };
+
         const hasConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("FIREBASE_");
         if (hasConfig) {
             const app = initializeApp(firebaseConfig);
             const auth = getAuth(app);
             const db = getFirestore(app);
+            const storage = getStorage(app);
 
             async function checkAdminRole(user) {
                 if (!user) return false;
-                try {
-                    const snap = await getDoc(doc(db, "admins", user.uid));
-                    return snap.exists() && snap.data().role === "admin";
-                } catch (err) {
-                    throw new Error("Admin role dubbisuu hin dandeenye: " + err.message);
-                }
+                const snap = await getDoc(doc(db, "admins", user.uid));
+                return snap.exists() && snap.data().role === "admin";
             }
+
+            window.uploadCvToFirebaseStorage = async function(file, trackingId) {
+                const safeName = `${trackingId}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+                const storageRef = ref(storage, `obn_cvs_2026/${safeName}`);
+                const snapshot = await uploadBytes(storageRef, file, {
+                    contentType: file.type || "application/pdf"
+                });
+                return await getDownloadURL(snapshot.ref);
+            };
 
             document.getElementById("confirmAdminBtn").addEventListener("click", async () => {
                 const email = document.getElementById("adminEmailInput").value.trim();
